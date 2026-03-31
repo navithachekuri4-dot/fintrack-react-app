@@ -1,0 +1,108 @@
+.tx-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 13px 16px;
+  border-radius: var(--r2);
+  transition: background 0.1s;
+  cursor: default;
+}
+
+.tx-card:hover { background: var(--bg2); }
+.tx-card:hover .tx-actions { opacity: 1; }
+.tx-card.tx-recurring { background: rgba(217,119,6,0.04); }
+
+.tx-color-bar { display: none; }
+
+.tx-icon {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+}
+
+.tx-info { flex: 1; min-width: 0; }
+
+.tx-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+
+.tx-title {
+  font-weight: 600;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text);
+}
+
+.tx-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.76rem;
+  color: var(--text3);
+}
+
+.tx-dot { color: var(--text4); font-size: 0.55rem; }
+.tx-category { font-family: var(--font-mono); font-size: 0.68rem; color: var(--text3); }
+.tx-date { font-size: 0.76rem; color: var(--text3); }
+.tx-notes { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 160px; }
+
+.tx-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.tx-amount {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: -0.01em;
+}
+
+.tx-actions {
+  display: flex;
+  gap: 4px;
+  opacity: 0;
+  transition: opacity 0.15s;
+  margin-left: 8px;
+  flex-shrink: 0;
+}
+
+.tx-btn {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: var(--text3);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  transition: all 0.1s;
+}
+.tx-btn:hover { background: var(--bg3); color: var(--text); }
+.tx-btn-danger:hover { background: var(--red-dim); color: var(--red); }
+
+.tx-card + .tx-card { border-top: 1px solid var(--border); border-radius: 0; }
+.tx-card:first-child { border-radius: var(--r2) var(--r2) 0 0; }
+.tx-card:last-child  { border-radius: 0 0 var(--r2) var(--r2); }
+.tx-card:only-child  { border-radius: var(--r2); }
+
+@media (max-width: 600px) {
+  .tx-actions { opacity: 1; }
+  .tx-notes { display: none; }
+}
